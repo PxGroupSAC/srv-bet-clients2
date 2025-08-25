@@ -1,0 +1,25 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const user_1 = require("../controllers/user");
+const router = (0, express_1.Router)();
+router.post('/getUsers', user_1.getUsers);
+router.get('/getUser/:id', user_1.getUser);
+router.get('/getUserByID/:sequence', user_1.getUserByDocumentID);
+router.get('/getUsersByMonth/:month', user_1.getUsersByMonth);
+router.get('/getUsersByMonthV2/:year/:month', user_1.getUsersByMonthV2);
+router.get('/getUsersByDateRange/:startYear/:startMonth/:startDay/:endYear/:endMonth/:endDay', user_1.getUsersByDateRange);
+router.get('/getUsersByDateRangeV2/:limit/:page/:year1/:month1/:day1/:year2/:month2/:day2/:timezone', user_1.getUsersByDateRangeV2);
+router.get('/getCombinedUser/:dni', user_1.getCombinedUser);
+router.post('/addUser', user_1.postUser);
+router.get('/getUsersByDate/:date', user_1.getUsersByDate);
+router.get('/getCombinedUsers/:limit', user_1.getCombinedUsers);
+router.get('/getCombinedUsersPaginated/:limit/:page', user_1.getCombinedUsersPaginated);
+router.post('/checkProblemGambling', user_1.checkProblemGambling);
+router.post('/addBannedUser', user_1.postUserBanned);
+router.post('/getUsersBanned', user_1.getUsersBanned);
+router.get('/getUsersBannedByID/:sequence', user_1.getUserBannedByDocumentID);
+router.get('/getUsersBannedByMonth/:month', user_1.getUsersBannedByMonth);
+router.put('/updateUser/:id', user_1.putUser);
+exports.default = router;
+//# sourceMappingURL=user.js.map
